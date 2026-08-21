@@ -513,38 +513,38 @@ export function WorkspaceSettingsDialog({ workspaceId, onClose }: WorkspaceSetti
 														onChange={handleToggleInviteLink}
 													/>
 												</TlaMenuControl>
-												<button
+												<TlaButton
 													type="button"
 													className={styles.inlineButton}
 													onClick={openRegenerateConfirmDialog}
 												>
 													<F {...messages.regenerateInviteLink} />
-												</button>
+												</TlaButton>
 											</>
 										)}
 										{canLeave ? (
-											<button
+											<TlaButton
 												type="button"
 												className={styles.inlineButton}
 												onClick={openLeaveConfirmDialog}
 											>
 												<F {...messages.leaveWorkspace} />
-											</button>
+											</TlaButton>
 										) : (
 											<TldrawUiTooltip content={<F {...messages.mustKeepOwner} />}>
-												<button type="button" className={styles.inlineButton} disabled>
+												<TlaButton type="button" className={styles.inlineButton} disabled>
 													<F {...messages.leaveWorkspace} />
-												</button>
+												</TlaButton>
 											</TldrawUiTooltip>
 										)}
 										{canManageWorkspace && (
-											<button
+											<TlaButton
 												type="button"
 												className={`${styles.inlineButton} ${styles.inlineButtonDanger}`}
 												onClick={openDeleteConfirmDialog}
 											>
 												<F {...messages.deleteWorkspace} />
-											</button>
+											</TlaButton>
 										)}
 									</div>
 								</div>

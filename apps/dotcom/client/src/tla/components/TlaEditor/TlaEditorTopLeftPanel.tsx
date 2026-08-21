@@ -63,6 +63,7 @@ import { TlaLogo } from '../TlaLogo/TlaLogo'
 import { sidebarMessages } from '../TlaSidebar/components/TlaSidebarFileLink'
 import { useRoomInfo } from './TlaEditorTopRightPanel'
 import styles from './top.module.css'
+import { TlaButton } from '../TlaButton/TlaButton'
 
 /** tldraw's default View submenu plus a "Comments" show/hide toggle (its own group, only for users
  *  the commenting flag covers). Rebuilt here because tldraw's `ViewSubmenu` is a fixed component
@@ -152,10 +153,10 @@ export function TlaEditorTopLeftPanelAnonymous() {
 					>
 						{separator}
 					</span>
-					<div className={classNames(styles.topLeftInputWrapper)}>
-						<button className={styles.topLeftInputNameWidthSetter} data-testid="tla-file-name">
-							{anonFileName.replace(/ /g, '\u00a0')}
-						</button>
+				<div className={classNames(styles.topLeftInputWrapper)}>
+					<button className={styles.topLeftInputNameWidthSetter} data-testid="tla-file-name">
+						{anonFileName.replace(/ /g, '\u00a0')}
+					</button>
 					</div>
 				</>
 			)}
@@ -385,13 +386,13 @@ function TlaFileNameEditor({
 					onBlur={handleEditingEnd}
 				/>
 			) : (
-				<button
+				<TlaButton
 					className={styles.topLeftInputNameWidthSetter}
 					onClick={onChange ? handleEditingStart : undefined}
 					data-testid="tla-file-name"
 				>
 					{fileName.replace(/ /g, '\u00a0')}
-				</button>
+				</TlaButton>
 			)}
 		</div>
 	)

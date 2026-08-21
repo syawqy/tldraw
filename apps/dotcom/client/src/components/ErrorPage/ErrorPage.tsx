@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import translationsEnJson from '../../../public/tla/locales-compiled/en.json'
 import { F, IntlProvider } from '../../tla/utils/i18n'
 import { isInIframe } from '../../utils/iFrame'
+import { TlaButton } from '../../tla/components/TlaButton/TlaButton'
 
 const GoBackLink = () => {
 	const inIframe = isInIframe()
@@ -79,9 +80,9 @@ export class RefreshErrorBoundary extends Component<
 				<ErrorPage
 					messages={this.props.messages}
 					cta={
-						<button type="button" onClick={() => window.location.reload()}>
+						<TlaButton type="button" onClick={() => window.location.reload()}>
 							{this.props.messages.cta}
-						</button>
+						</TlaButton>
 					}
 				/>
 			)

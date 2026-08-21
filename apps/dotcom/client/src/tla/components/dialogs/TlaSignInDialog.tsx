@@ -17,6 +17,7 @@ import { ExternalLink } from '../ExternalLink/ExternalLink'
 import { TlaCtaButton } from '../TlaCtaButton/TlaCtaButton'
 import { TlaLogo } from '../TlaLogo/TlaLogo'
 import styles from './auth.module.css'
+import { TlaButton } from '../TlaButton/TlaButton'
 
 const messages = defineMessages({
 	enterEmailAddress: { defaultMessage: 'Enter your email address' },
@@ -471,7 +472,7 @@ function TlaVerificationCodeStep({
 						defaultMessage="Didn’t receive a code? <resend>Resend</resend>."
 						values={{
 							resend: (chunks) => (
-								<button
+								<TlaButton
 									type="button"
 									data-testid="tla-resend-code-button"
 									onClick={handleResend}
@@ -486,7 +487,7 @@ function TlaVerificationCodeStep({
 									) : (
 										chunks
 									)}
-								</button>
+								</TlaButton>
 							),
 						}}
 					/>

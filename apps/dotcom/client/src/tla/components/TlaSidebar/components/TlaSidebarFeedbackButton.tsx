@@ -4,6 +4,7 @@ import { defineMessages, useMsg } from '../../../utils/i18n'
 import { SubmitFeedbackDialog } from '../../dialogs/SubmitFeedbackDialog'
 import { TlaIcon } from '../../TlaIcon/TlaIcon'
 import styles from '../sidebar.module.css'
+import { TlaButton } from '../../TlaButton/TlaButton'
 
 const messages = defineMessages({
 	submitFeedback: { defaultMessage: 'Send feedback' },
@@ -13,7 +14,7 @@ export function TlaSidebarFeedbackButton() {
 	const { addDialog } = useDialogs()
 	const lbl = useMsg(messages.submitFeedback)
 	return (
-		<button
+		<TlaButton
 			className={classNames(styles.sidebarLinkButton, styles.hoverable, 'tla-text_ui__regular')}
 			data-testid="tla-sidebar-feedback-button"
 			onClick={() => {
@@ -22,6 +23,6 @@ export function TlaSidebarFeedbackButton() {
 		>
 			<TlaIcon icon="feedback" />
 			<span className={styles.sidebarLinkButtonLabel}>{lbl}</span>
-		</button>
+		</TlaButton>
 	)
 }

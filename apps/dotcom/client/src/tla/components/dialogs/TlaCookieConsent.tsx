@@ -6,6 +6,7 @@ import { useAnalyticsConsent } from '../../hooks/useAnalyticsConsent'
 import { F } from '../../utils/i18n'
 import { TlaManageCookiesDialog } from './TlaManageCookiesDialog'
 import styles from './dialogs.module.css'
+import { TlaButton } from '../TlaButton/TlaButton'
 
 const MANAGE_COOKIES_DIALOG = 'manageCookiesDialog'
 
@@ -109,20 +110,20 @@ export const TlaCookieConsent = memo(function TlaCookieConsent() {
 					<F defaultMessage="This site uses cookies to make the app work and to collect analytics." />
 				</p>
 				<div className={styles.cookieButtonsRow}>
-					<button
+					<TlaButton
 						className={classNames('tla-button-text', styles.cookieButton, styles.hoverable)}
 						onClick={handleReject}
 					>
 						<F defaultMessage="Opt out" />
-					</button>
+					</TlaButton>
 					<div className={styles.cookieButtons}>
-						<button
+						<TlaButton
 							className={classNames('tla-button-text', styles.cookieButton, styles.hoverable)}
 							onClick={handleCustomize}
 						>
 							<F defaultMessage="Settings" />
-						</button>
-						<button
+						</TlaButton>
+						<TlaButton
 							className={classNames(
 								'tla-button-text',
 								styles.cookieButton,
@@ -136,7 +137,7 @@ export const TlaCookieConsent = memo(function TlaCookieConsent() {
 									<F defaultMessage="Accept all" />
 								</div>
 							</div>
-						</button>
+						</TlaButton>
 					</div>
 				</div>
 			</div>

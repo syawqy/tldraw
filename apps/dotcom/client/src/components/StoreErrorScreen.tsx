@@ -1,6 +1,7 @@
 import { TLRemoteSyncError, TLSyncErrorCloseEventReason } from '@tldraw/sync-core'
 import { ErrorPage } from './ErrorPage/ErrorPage'
 import LoginRedirectPage from './LoginRedirectPage/LoginRedirectPage'
+import { TlaButton } from '../tla/components/TlaButton/TlaButton'
 
 export function StoreErrorScreen({ error }: { error: Error }) {
 	let header = 'Could not connect to server.'
@@ -16,9 +17,9 @@ export function StoreErrorScreen({ error }: { error: Error }) {
 							para1: 'You need to update to the latest version of tldraw to continue.',
 						}}
 						cta={
-							<button type="button" onClick={() => window.location.reload()}>
+							<TlaButton type="button" onClick={() => window.location.reload()}>
 								Refresh
-							</button>
+							</TlaButton>
 						}
 					/>
 				)

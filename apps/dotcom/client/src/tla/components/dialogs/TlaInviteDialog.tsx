@@ -9,6 +9,7 @@ import {
 import { useMaybeApp } from '../../hooks/useAppState'
 import { F } from '../../utils/i18n'
 import styles from './TlaInviteDialog.module.css'
+import { TlaButton } from '../TlaButton/TlaButton'
 
 export function TlaInviteDialog({
 	inviteInfo,
@@ -44,7 +45,7 @@ export function TlaInviteDialog({
 					/>
 				</div>
 
-				<button
+				<TlaButton
 					className={styles.acceptButton}
 					disabled={isAccepting}
 					onClick={async () => {
@@ -57,7 +58,7 @@ export function TlaInviteDialog({
 					}}
 				>
 					<F defaultMessage="Accept invitation" />
-				</button>
+				</TlaButton>
 			</TldrawUiDialogBody>
 		</>
 	)

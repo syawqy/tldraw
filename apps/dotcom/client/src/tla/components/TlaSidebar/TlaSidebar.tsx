@@ -21,6 +21,7 @@ import { TlaSidebarWorkspaceActions } from './components/TlaSidebarWorkspaceActi
 import { TlaSidebarWorkspaceLink } from './components/TlaSidebarWorkspaceLink'
 import { TlaSidebarWorkspaceSwitcher } from './components/TlaSidebarWorkspaceSwitcher'
 import styles from './sidebar.module.css'
+import { TlaButton } from '../TlaButton/TlaButton'
 
 export const TlaSidebar = memo(function TlaSidebar() {
 	const isSidebarOpen = useIsSidebarOpen()
@@ -64,7 +65,7 @@ export const TlaSidebar = memo(function TlaSidebar() {
 
 	return (
 		<nav aria-hidden={!isSidebarOpen} style={{ visibility: isSidebarOpen ? 'visible' : 'hidden' }}>
-			<button
+			<TlaButton
 				className={styles.sidebarOverlayMobile}
 				data-visiblemobile={isSidebarOpenMobile}
 				data-testid="tla-sidebar-overlay-mobile"

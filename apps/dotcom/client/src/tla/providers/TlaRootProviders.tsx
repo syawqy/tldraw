@@ -44,6 +44,7 @@ import {
 	resetLocalSessionStateButKeepTheme,
 	updateLocalSessionState,
 } from '../utils/local-session-state'
+import { TlaButton } from '../components/TlaButton/TlaButton'
 
 const assetUrls = getAssetUrlsByImport()
 
@@ -282,9 +283,9 @@ function SignedInProvider({
 						para1: intl.formatMessage(appMessages.clerkUnavailablePara),
 					}}
 					cta={
-						<button type="button" onClick={() => window.location.reload()}>
+						<TlaButton type="button" onClick={() => window.location.reload()}>
 							{intl.formatMessage(appMessages.refresh)}
-						</button>
+						</TlaButton>
 					}
 				/>
 			)

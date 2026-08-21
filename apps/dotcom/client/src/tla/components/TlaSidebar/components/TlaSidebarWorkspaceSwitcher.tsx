@@ -21,6 +21,7 @@ import { CreateWorkspaceDialog } from '../../dialogs/CreateWorkspaceDialog'
 import { TLA_MENU_POSITION } from '../../tla-menu/tla-menu'
 import { TlaIcon } from '../../TlaIcon/TlaIcon'
 import styles from '../sidebar.module.css'
+import { TlaButton } from '../../TlaButton/TlaButton'
 
 const messages = defineMessages({
 	myWorkspace: { defaultMessage: 'My workspace' },
@@ -91,7 +92,7 @@ export function TlaSidebarWorkspaceSwitcher() {
 			<div className={styles.sidebarWorkspaceSwitcherRoot}>
 				<_DropdownMenu.Root open={isOpen} onOpenChange={onOpenChange}>
 					<_DropdownMenu.Trigger asChild>
-						<button
+						<TlaButton
 							className={classNames(
 								styles.sidebarWorkspaceSwitcherTrigger,
 								styles.hoverable,
@@ -106,7 +107,7 @@ export function TlaSidebarWorkspaceSwitcher() {
 								{activeWorkspaceName ?? myWorkspaceLbl}
 							</span>
 							<TlaIcon icon="chevron-up-down" className={styles.sidebarWorkspaceSwitcherChevrons} />
-						</button>
+						</TlaButton>
 					</_DropdownMenu.Trigger>
 					<_DropdownMenu.Portal container={container}>
 						<_DropdownMenu.Content

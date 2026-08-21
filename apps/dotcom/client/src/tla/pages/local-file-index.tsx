@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { compact } from 'tldraw'
 import { routes } from '../../routeDefs'
 import { defineLoader } from '../../utils/defineLoader'
+import { TlaButton } from '../components/TlaButton/TlaButton'
 
 const STORE_PREFIX = 'TLDRAW_DOCUMENT_v2'
 
@@ -43,9 +44,9 @@ export function Component() {
 							{routes.tlaLocalFile(persistenceKey)}
 						</Link>
 						-{' '}
-						<button onClick={() => onDelete(persistenceKey)} style={{ padding: 0 }}>
+						<TlaButton onClick={() => onDelete(persistenceKey)} style={{ padding: 0 }}>
 							delete
-						</button>
+						</TlaButton>
 					</li>
 				))}
 			</ul>
